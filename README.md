@@ -2,8 +2,7 @@
 
 A zero-dependency Bash fetch script that puts a Santa hat on 16 major Linux distros.
 
-## Supported Distros
-`nixos`, `arch`, `cachyos`, `endeavouros`, `manjaro`, `debian`, `ubuntu`, `pop`, `mint`, `fedora`, `nobara`, `opensuse`, `gentoo`, `void`, `alpine`, `kali`
+There ARE 70 DISTRO WITH XMASFETCH
 
 ## Install
 
