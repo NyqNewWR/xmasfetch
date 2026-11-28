@@ -12,11 +12,11 @@ Y=$'\e[1;33m'   # Yellow
 Z=$'\e[0m'      # Reset
 
 DISTROS=(
-  nixos arch cachyos endeavouros manjaro garuda artix arcolinux blackarch archcraft parabola kaos chimeraos
-  debian ubuntu kubuntu xubuntu lubuntu ubuntumate kdeneon pop mint zorin elementary mx antix devuan parrot kali tails raspbian deepin pureos peppermint bunsenlabs sparky trisquel
-  fedora silverblue nobara bazzite steamos rhel rocky almalinux centos oracle opensuse mageia
-  gentoo void alpine solus slackware guix qubes asahi clearlinux bedrock gobolinux kiss crux puppy tinycore bodhi lfs
-  freebsd openbsd netbsd tux
+  nixos arch cachyos endeavouros manjaro garuda artix arcolinux blackarch archcraft parabola kaos chimeraos hyperbola obarun
+  debian ubuntu kubuntu xubuntu lubuntu ubuntumate ubuntucinnamon ubuntubudgie kdeneon pop mint zorin elementary mx antix devuan parrot kali tails raspbian deepin pureos peppermint bunsenlabs sparky trisquel knoppix mobian
+  fedora silverblue kinoite ultramarine nobara bazzite steamos rhel rocky almalinux centos oracle scientific opensuse mageia pclinuxos
+  gentoo funtoo calculate void alpine solus slackware slax slitaz porteus guix qubes asahi clearlinux bedrock gobolinux kiss crux puppy tinycore bodhi lfs postmarketos proxmox truenas talos flatcar pisilinux rosa altlinux dragora
+  macos osx mac freebsd openbsd netbsd dragonflybsd ghostbsd nomadbsd midnightbsd haiku tux
 )
 
 render_line() {
@@ -67,6 +67,22 @@ EOF
       {C}//\\___//{Z}
      {B}// {C}/\\  {B}\\=={Z}
        {B}// \\  {C}\\{Z}
+EOF
+      ;;
+    macos|osx|mac)
+      ACCENT="{W}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+        {G}.:{Z}
+       {G}\\{C}_{Z}
+      {G}(_{Z}{M}#{Z}{C}\\{Z}
+    {G},{Z}{M}#####{C}\\{Z}
+    {G}:{Z}{M}#######{C}\\{Z}
+     {G}`{Z}{M}#####{C}/{Z}
+       {G}`{C}'{Z}
 EOF
       ;;
     cachyos|cachy)
@@ -228,6 +244,31 @@ EOF
        {R}`------'{Z}
 EOF
       ;;
+    hyperbola)
+      ACCENT="{C}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {C}|   |{Z}
+       {C}|---|{Z}
+       {C}|   |{Z}
+EOF
+      ;;
+    obarun)
+      ACCENT="{B}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {B}.------.{Z}
+      {B}/  .--.  \{Z}
+      {B}\  '--'  /{Z}
+       {B}`------'{Z}
+EOF
+      ;;
     debian)
       ACCENT="{R}"
       mapfile -t logo << 'EOF'
@@ -313,7 +354,35 @@ EOF
       {G}/  {W}.--.{G}  \{Z}
      {G}|  {W}| () |{G}  |{Z}
       {G}\  {W}'--'{G}  /{Z}
-       {G}`------'{Z}
+       {B}`------'{Z}
+EOF
+      ;;
+    ubuntucinnamon)
+      ACCENT="{R}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {R}.------.{Z}
+      {R}/  {W}.--.{R}  \{Z}
+     {R}|  {W}| ({R}  |{Z}
+      {R}\  {W}'--'{R}  /{Z}
+       {R}`------'{Z}
+EOF
+      ;;
+    ubuntubudgie)
+      ACCENT="{B}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {B}.------.{Z}
+      {B}/  {W}( ){B}   \{Z}
+     {B}|  {W}(   ){B}  |{Z}
+      {B}\  {W}`-'{B}   /{Z}
+       {B}`------'{Z}
 EOF
       ;;
     kdeneon|neon)
@@ -567,7 +636,34 @@ EOF
      {B}(  )  (  ){Z}
 EOF
       ;;
-    fedora|silverblue)
+    knoppix)
+      ACCENT="{C}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {C}.------.{Z}
+      {C}/  {W}|  /{C}  \{Z}
+     {C}|   {W}|<{C}     |{Z}
+      {C}\  {W}|  \{C}  /{Z}
+       {C}`------'{Z}
+EOF
+      ;;
+    mobian)
+      ACCENT="{R}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {R}.----.{Z}
+       {R}| {W}[ ]{R}|{Z}
+       {R}|    |{Z}
+       {R}`----'{Z}
+EOF
+      ;;
+    fedora|silverblue|kinoite)
       ACCENT="{B}"
       mapfile -t logo << 'EOF'
         {R}_.._{Z}
@@ -580,6 +676,20 @@ EOF
      {B}| {W}.-'--.{B}  |{Z}
      {B}|   {W}|    {B} |{Z}
       {B}\  {W}|  {B}  /{Z}
+       {B}`------'{Z}
+EOF
+      ;;
+    ultramarine)
+      ACCENT="{B}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {B}.------.{Z}
+      {B}/  {C}~~~~{B}  \{Z}
+     {B}|  {C}~~~~~~{B}  |{Z}
+      {B}\        /{Z}
        {B}`------'{Z}
 EOF
       ;;
@@ -692,6 +802,18 @@ EOF
       {R}`--------'{Z}
 EOF
       ;;
+    scientific)
+      ACCENT="{B}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {B}(  {W}*{B}  ){Z}
+      {B}/   |   \{Z}
+       {B}(_____){Z}
+EOF
+      ;;
     opensuse|suse|opensuse-tumbleweed|opensuse-leap)
       ACCENT="{G}"
       mapfile -t logo << 'EOF'
@@ -719,6 +841,18 @@ EOF
        {B}`------'{Z}
 EOF
       ;;
+    pclinuxos)
+      ACCENT="{B}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+      {B}.------.{Z}
+     {B}|  {W}PCOS{B}  |{Z}
+      {B}`------'{Z}
+EOF
+      ;;
     gentoo)
       ACCENT="{M}"
       mapfile -t logo << 'EOF'
@@ -736,6 +870,33 @@ EOF
   {M}`sNMMMMNNmddddmNMmhs/.{Z}
  {M}+MMMMMNNmmmdmNMNdso/-{Z}
  {M}`/ohdmmddhys+++/:.`{Z}
+EOF
+      ;;
+    funtoo)
+      ACCENT="{M}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+      {M}.------.{Z}
+     {M}|  .--.  |{Z}
+     {M}|  '--'  |{Z}
+     {M}|  |{Z}
+EOF
+      ;;
+    calculate)
+      ACCENT="{Y}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {Y}.------.{Z}
+      {Y}/  .--.  \{Z}
+     {Y}|  |      |{Z}
+      {Y}\  '--'  /{Z}
+       {Y}`------'{Z}
 EOF
       ;;
     void)
@@ -780,7 +941,7 @@ EOF
       {B}`-------'{Z}
 EOF
       ;;
-    slackware|slack)
+    slackware|slack|slax)
       ACCENT="{B}"
       mapfile -t logo << 'EOF'
         {R}_.._{Z}
@@ -792,6 +953,31 @@ EOF
      {B}|  {W}'---.{B}  |{Z}
      {B}|  {W}'---'{B}  |{Z}
       {B}`-------'{Z}
+EOF
+      ;;
+    slitaz)
+      ACCENT="{Y}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {Y}.------.{Z}
+      {Y}/  .--.  \{Z}
+      {Y}\ (____) /{Z}
+       {Y}`------'{Z}
+EOF
+      ;;
+    porteus)
+      ACCENT="{C}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {C}.----.{Z}
+      {C}|  ()  |{Z}
+       {C}`----'{Z}
 EOF
       ;;
     guix)
@@ -951,6 +1137,129 @@ EOF
       {W}|__|__|{Z}
 EOF
       ;;
+    postmarketos)
+      ACCENT="{G}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {G}.------.{Z}
+      {G}/  {W}/\{G}  \{Z}
+     {G}|  {W}\/__/{G}  |{Z}
+      {G}\      /{Z}
+       {G}`------'{Z}
+EOF
+      ;;
+    proxmox)
+      ACCENT="{R}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {R}.----.{Z}
+      {R}/  ___/{Z}
+     {R}/  /__  {Z}
+     {R}\___/   {Z}
+EOF
+      ;;
+    truenas)
+      ACCENT="{B}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {B}.------.{Z}
+      {B}/  {W}TRUE{B} \{Z}
+     {B}|  {W}NAS{B}   |{Z}
+      {B}\        /{Z}
+       {B}`------'{Z}
+EOF
+      ;;
+    talos)
+      ACCENT="{C}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {C}.------.{Z}
+      {C}/  TALOS \{Z}
+      {C}\        /{Z}
+       {C}`------'{Z}
+EOF
+      ;;
+    flatcar)
+      ACCENT="{Y}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {Y}.------.{Z}
+      {Y}/  [==]  \{Z}
+     {Y}|  /----\  |{Z}
+      {Y}\  '=='  /{Z}
+       {Y}`------'{Z}
+EOF
+      ;;
+    pisilinux)
+      ACCENT="{G}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {G}.------.{Z}
+      {G}/  {W}/\\{G}   \{Z}
+     {G}|  {W}\\\//   {G}|{Z}
+      {G}\       /{Z}
+       {G}`------'{Z}
+EOF
+      ;;
+    rosa)
+      ACCENT="{B}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {B}.------.{Z}
+      {B}/  {W}/  \{B}  \{Z}
+     {B}|  {W}| () |{B}  |{Z}
+      {B}\  {W}\  /{B}  /{Z}
+       {B}`------'{Z}
+EOF
+      ;;
+    altlinux|alt)
+      ACCENT="{C}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {C}.------.{Z}
+      {C}/  ALT   \{Z}
+     {C}|  LINUX  |{Z}
+      {C}\        /{Z}
+       {C}`------'{Z}
+EOF
+      ;;
+    dragora)
+      ACCENT="{R}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {R}.------.{Z}
+      {R}/  DRA   \{Z}
+      {R}\  GORA  /{Z}
+       {R}`------'{Z}
+EOF
+      ;;
     freebsd)
       ACCENT="{R}"
       mapfile -t logo << 'EOF'
@@ -991,6 +1300,72 @@ EOF
       {W}|{Z}
 EOF
       ;;
+    dragonflybsd|dragonfly)
+      ACCENT="{C}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {C}.------.{Z}
+      {C}/  \../  \{Z}
+     {C}|   {W}/\{C}    |{Z}
+      {C}\  /  \  /{Z}
+       {C}`------'{Z}
+EOF
+      ;;
+    ghostbsd)
+      ACCENT="{R}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {R}.------.{Z}
+      {R}/  GHOST \{Z}
+      {R}\  BSD   /{Z}
+       {R}`------'{Z}
+EOF
+      ;;
+    nomadbsd|nomad)
+      ACCENT="{Y}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {Y}.------.{Z}
+      {Y}/  NOMAD \{Z}
+      {Y}\  BSD   /{Z}
+       {Y}`------'{Z}
+EOF
+      ;;
+    midnightbsd|midnight)
+      ACCENT="{B}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {B}.------.{Z}
+      {B}/ MIDNIGHT\{Z}
+      {B}\  BSD   /{Z}
+       {B}`------'{Z}
+EOF
+      ;;
+    haiku)
+      ACCENT="{Y}"
+      mapfile -t logo << 'EOF'
+        {R}_.._{Z}
+       {R}/    \__ {W}(o){Z}
+      {R}/        \{Z}
+     {W}(__________){Z}
+       {Y}.------.{Z}
+      {Y}/  HAIKU \{Z}
+      {Y}\        /{Z}
+       {Y}`------'{Z}
+EOF
+      ;;
     tux|linux)
       ACCENT="{Y}"
       mapfile -t logo << 'EOF'
@@ -1008,7 +1383,7 @@ EOF
       ;;
     *)
       if [[ "$strict" == "1" ]]; then
-        printf 'Unknown distro: %s\nRun "xmasfetch --list" to see all %d supported distros.\n' "$distro" "${#DISTROS[@]}" >&2
+        printf 'Unknown distro: %s\nRun "xmasfetch --list" to see all supported distros.\n' "$distro" >&2
         exit 1
       fi
       load_logo tux 1
@@ -1050,6 +1425,8 @@ get_cpu() {
 get_pkgs() {
   if [[ -d /run/current-system ]] && command -v nix-store >/dev/null 2>&1; then
     printf '%s (nix)' "$(nix-store -q --requisites /run/current-system 2>/dev/null | wc -l)"
+  elif command -v rpm >/dev/null 2>&1 && command -v zypper >/dev/null 2>&1; then
+    printf '%s (rpm/zypper)' "$(rpm -qa 2>/dev/null | wc -l)"
   elif command -v pacman >/dev/null 2>&1; then
     printf '%s (pacman)' "$(pacman -Qq 2>/dev/null | wc -l)"
   elif command -v dpkg-query >/dev/null 2>&1; then
@@ -1084,6 +1461,9 @@ if [[ -r /etc/os-release ]]; then
   OS_ID="${OS_ID,,}"
   [[ "$OS_ID" == "linuxmint" ]] && OS_ID="mint"
   OS_NAME="${PRETTY_NAME:-${NAME:-Linux}}"
+elif [[ "$(uname)" == "Darwin" ]]; then
+  OS_ID="macos"
+  OS_NAME="macOS $(sw_vers -productVersion 2>/dev/null || uname -r)"
 fi
 
 print_fetch() {
